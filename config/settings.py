@@ -132,6 +132,9 @@ REST_FRAMEWORK = {
         'rest_framework.filters.OrderingFilter',
     ],
     'DEFAULT_PAGINATION_CLASS': 'lab.pagination.DefaultPagination',
+    # O DRF reserva ?format= para escolher o renderizador. Desligado para que
+    # ?format=vinyl possa ser um filtro de Album.
+    'URL_FORMAT_OVERRIDE': None,
 }
 
 

@@ -5,14 +5,6 @@ from django.db import models
 from django.db.models import F, Q
 from django.utils import timezone
 
-from .querysets import (
-    AlbumQuerySet,
-    ArtistQuerySet,
-    CustomerQuerySet,
-    GenreQuerySet,
-    OrderQuerySet,
-)
-
 
 class Label(models.Model):
     name = models.CharField("nome", max_length=120, unique=True)
@@ -41,8 +33,6 @@ class Genre(models.Model):
         blank=True,
         related_name="children",
     )
-
-    objects = GenreQuerySet.as_manager()
 
     class Meta:
         verbose_name = "gênero"
@@ -84,8 +74,6 @@ class Artist(models.Model):
         related_name="artists",
     )
     is_active = models.BooleanField("ativo", default=True)
-
-    objects = ArtistQuerySet.as_manager()
 
     class Meta:
         verbose_name = "artista"
@@ -143,8 +131,6 @@ class Album(models.Model):
     )
     genres = models.ManyToManyField(Genre, verbose_name="gêneros", blank=True, related_name="albums")
     tags = models.ManyToManyField(Tag, verbose_name="tags", blank=True, related_name="albums")
-
-    objects = AlbumQuerySet.as_manager()
 
     class Meta:
         verbose_name = "álbum"
@@ -244,8 +230,6 @@ class Customer(models.Model):
     registered_at = models.DateTimeField("cadastrado em", default=timezone.now)
     is_vip = models.BooleanField("VIP", default=False)
 
-    objects = CustomerQuerySet.as_manager()
-
     class Meta:
         verbose_name = "cliente"
         verbose_name_plural = "clientes"
@@ -270,8 +254,6 @@ class Order(models.Model):
     # null (em vez de só blank) é intencional: serve para praticar isnull/Coalesce.
     coupon = models.CharField("cupom", max_length=30, null=True, blank=True)
     discount = models.DecimalField("desconto", max_digits=8, decimal_places=2, default=0)
-
-    objects = OrderQuerySet.as_manager()
 
     class Meta:
         verbose_name = "pedido"
